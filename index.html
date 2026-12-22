@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Studiously</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="bar-in">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="var(--acc)" />
+            <path
+              d="M10 12.5c0-2 1.8-3.5 4.3-3.5h7.2M24 21.5c0 2-1.8 3.5-4.3 3.5h-7.2M10 12.5c0 2.2 1.8 3.3 4.3 3.8l5.4 1.4c2.5.5 4.3 1.6 4.3 3.8"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2.8"
+              stroke-linecap="round"
+            /></svg
+          >Studiously
+        </div>
+        <nav id="nav" aria-label="Main"></nav>
+        <button class="mini" id="mini" type="button" aria-label="Open timer">
+          <i></i><span id="miniL">Focus</span><b id="miniT">25:00</b>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="view" id="v-home">
+        <div class="hero">
+          <div class="welcome">
+            <div class="wtxt">
+              <div class="date"><span id="today"></span></div>
+              <h1 id="hello">Good evening.</h1>
+              <p id="msg">Start a session and I will cheer you on.</p>
+              <button class="btn" data-go="focus" type="button">
+                Start focusing
+              </button>
+            </div>
+          </div>
+          <div class="card tile t2 goal">
+            <div class="lab">Today's goal</div>
+            <div class="big" id="gNow">0<small> min</small></div>
+            <div class="track"><i id="gb"></i></div>
+            <div class="goalrow">
+              <span id="gt">0% of 60 min</span
+              ><label for="goalIn" style="margin-left: auto">Goal</label
+              ><input
+                id="goalIn"
+                type="number"
+                min="5"
+                step="5"
+                value="60"
+              /><span>min</span>
+            </div>
+          </div>
+        </div>
+        <div class="figs">
+          <div><b id="streak">0</b><span>day streak</span></div>
+          <div><b id="wk">0h</b><span>studied this week</span></div>
+          <div><b id="open">0</b><span>tasks to do</span></div>
+          <div><b id="ncards">0</b><span>flashcards</span></div>
+        </div>
+        <div class="grid g2">
+          <div class="card tile t3">
+            <h3>Last 7 days <span class="due">minutes</span></h3>
+            <div class="bars" id="bars"></div>
+          </div>
+          <div class="card">
+            <h3>
+              Up next
+              <button class="btn alt sm" data-go="tasks" type="button">
+                All tasks
+              </button>
+            </h3>
+            <div id="next"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-focus">
+        <div class="head">
+          <div>
+            <h1>Focus</h1>
+            <p class="sub" id="fsub">Pick a subject and start the clock.</p>
+          </div>
+        </div>
+        <div class="focus">
+          <div class="card tile t1 timer">
+            <div class="seg" id="tmode">
+              <button type="button" data-m="focus" class="on">Focus</button
+              ><button type="button" data-m="short">Short break</button
+              ><button type="button" data-m="long">Long break</button>
+            </div>
+            <div class="ring">
+              <svg viewBox="0 0 200 200">
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="94"
+                  fill="var(--sf)"
+                  stroke="var(--sf)"
+                  stroke-width="10"
+                />
+                <circle
+                  id="arc"
+                  cx="100"
+                  cy="100"
+                  r="94"
+                  fill="none"
+                  stroke="var(--acc)"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                  stroke-dasharray="590.6"
+                  stroke-dashoffset="0"
+                  style="transition: stroke-dashoffset 0.3s linear"
+                />
+              </svg>
+              <div class="t">
+                <b id="clock">25:00</b><span id="clockL">Focus</span>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn acc" id="go" type="button">Start</button
+              ><button class="btn alt" id="fin" type="button">
+                Finish and log</button
+              ><button class="btn alt" id="rst" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="grid" style="align-content: start">
+            <div class="card fopts">
+              <div>
+                <label for="tsub">Subject</label
+                ><select id="tsub"></select>
+              </div>
+              <div>
+                <label for="tlen">Focus length</label
+                ><select id="tlen">
+                  <option value="15">15 minutes</option>
+                  <option value="25" selected>25 minutes</option>
+                  <option value="50">50 minutes</option>
+                  <option value="90">90 minutes</option>
+                </select>
+              </div>
+              <div>
+                <label>Sessions today</label>
+                <div id="tcnt" class="ticks"></div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Recent sessions</h3>
+              <div id="recent"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-tasks">
+        <div class="head">
+          <div>
+            <h1>Tasks</h1>
+            <p class="sub" id="tcount"></p>
+          </div>
+        </div>
+        <div class="card">
+          <form class="add" id="tf">
+            <input
+              type="text"
+              id="tt"
+              placeholder="What do you need to do?"
+              required
+              aria-label="Task"
+            /><select id="ts" aria-label="Subject"></select
+            ><input type="date" id="td" aria-label="Due date" /><button
+              class="btn"
+              type="submit"
+            >
+              Add task
+            </button>
+          </form>
+          <div class="tbar">
+            <div class="seg" id="tfil">
+              <button type="button" data-f="open" class="on">To do</button
+              ><button type="button" data-f="week">This week</button
+              ><button type="button" data-f="late">Overdue</button
+              ><button type="button" data-f="done">Done</button
+              ><button type="button" data-f="all">All</button>
+            </div>
+            <input
+              type="search"
+              id="tq"
+              placeholder="Search tasks"
+              aria-label="Search tasks"
+            />
+          </div>
+          <div id="tlist"></div>
+        </div>
+      </section>
+
+      <section class="view" id="v-planner">
+        <div class="head">
+          <div>
+            <h1>Planner</h1>
+            <p class="sub" id="wklabel"></p>
+          </div>
+          <div class="wkbar">
+            <button
+              class="btn alt sm"
+              id="wprev"
+              type="button"
+              aria-label="Previous week"
+            >
+              ←</button
+            ><button class="btn alt sm" id="wnow" type="button">
+              This week</button
+            ><button
+              class="btn alt sm"
+              id="wnext"
+              type="button"
+              aria-label="Next week"
+            >
+              →
+            </button>
+          </div>
+        </div>
+        <div class="week" id="week"></div>
+      </section>
+
+      <section class="view" id="v-cards">
+        <div class="head">
+          <div>
+            <h1>Flashcards</h1>
+            <p class="sub">
+              Tap the card to flip it. Mark what you know and keep going.
+            </p>
+          </div>
+          <select id="deck" aria-label="Deck"></select>
+        </div>
+        <div class="fc">
+          <div>
+            <div
+              class="flip"
+              id="flip"
+              tabindex="0"
+              role="button"
+              aria-label="Flip card"
+            >
+              <div class="in">
+                <div class="face front">
+                  <small>Question</small><span id="cfront"></span>
+                </div>
+                <div class="face back">
+                  <small>Answer</small><span id="cback"></span>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn alt" id="again" type="button">
+                Study again</button
+              ><button class="btn acc" id="know" type="button">Got it</button
+              ><button class="btn alt" id="shuf" type="button">Shuffle</button>
+            </div>
+            <p class="prog" id="cprog"></p>
+          </div>
+          <div class="grid" style="align-content: start">
+            <div class="card">
+              <h3>Add a card</h3>
+              <form id="cf">
+                <textarea
+                  id="cq"
+                  placeholder="Question"
+                  required
+                  aria-label="Question"
+                ></textarea
+                ><textarea
+                  id="ca"
+                  placeholder="Answer"
+                  required
+                  aria-label="Answer"
+                ></textarea
+                ><button class="btn" type="submit">Add to deck</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3>In this deck</h3>
+              <div id="clist"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-subjects">
+        <div class="head">
+          <div>
+            <h1>Subjects</h1>
+            <p class="sub">
+              One colour per class, used as a small marker across the app.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <form class="add" id="sf">
+            <input
+              type="text"
+              id="sn"
+              placeholder="Subject name"
+              required
+              aria-label="Subject name"
+            /><input
+              type="color"
+              id="sc"
+              value="#b48c94"
+              aria-label="Colour"
+            /><button class="btn" type="submit">Add subject</button>
+          </form>
+        </div>
+        <div class="slist" id="slist"></div>
+      </section>
+
+      <section class="view" id="v-stats">
+        <div class="head">
+          <div>
+            <h1>Stats</h1>
+            <p class="sub">
+              Everything you have logged, by subject and by day.
+            </p>
+          </div>
+        </div>
+        <div class="figs">
+          <div><b id="sTot">0h</b><span>total studied</span></div>
+          <div><b id="sAvg">0m</b><span>daily average, 30 days</span></div>
+          <div><b id="sBest">0m</b><span>best day</span></div>
+          <div><b id="sDone">0</b><span>tasks completed</span></div>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Time by subject</h3>
+            <div id="bysub"></div>
+          </div>
+          <div class="card">
+            <h3>Last 12 weeks</h3>
+            <div class="hm" id="hm"></div>
+            <div class="legend">
+              Less<i style="background: var(--sf2)"></i
+              ><i
+                style="
+                  background: color-mix(in srgb, var(--acc) 28%, var(--sf2));
+                "
+              ></i
+              ><i
+                style="
+                  background: color-mix(in srgb, var(--acc) 55%, var(--sf2));
+                "
+              ></i
+              ><i style="background: var(--acc)"></i
+              ><i style="background: var(--c3)"></i>More
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="scrim"></div>
+    <div id="sheet" role="dialog" aria-label="More pages">
+      <h2>More</h2>
+      <div id="sheetL"></div>
+    </div>
+    <div id="toast" role="status">
+      <span id="toastM"></span><button id="undo" type="button">Undo</button>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
