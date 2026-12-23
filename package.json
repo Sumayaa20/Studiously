@@ -1,0 +1,16 @@
+{
+  "name": "studiously",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Study planner: HTML, CSS and JavaScript front end with a Node.js and SQL Server back end",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mssql": "^12.8.9"
+  }
+}
